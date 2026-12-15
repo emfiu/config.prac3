@@ -108,7 +108,7 @@ def resolve_value(value: object, constants: dict[str, object]) -> JsonValue:
     if isinstance(value, ConstantReference):
         if value.name not in constants:
             raise LanguageError(f"unknown constant: {value.name}")
-        return deepcopy(constants[value.name])  # type: ignore[return-value]
+        return deepcopy(constants[value.name]) 
     if isinstance(value, list):
         return [resolve_value(item, constants) for item in value]
     if isinstance(value, dict):
